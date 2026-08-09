@@ -2,7 +2,7 @@
 
 **Versión 1.1 — 9 de agosto de 2026**
 **Estado: aprobada por el equipo · A1, B1 (borrador) y C1 entregados.**
-**Repositorio: [github.com/MEDINAX-JUAN/Isa](https://github.com/MEDINAX-JUAN/Isa) (público · main protegida: PR + review + CI).**
+**Repositorio: [github.com/MEDINAX-JUAN/Isa](https://github.com/MEDINAX-JUAN/Isa) (público · main protegida: PR + CI obligatorios; el review cruzado es práctica del equipo, no bloqueo técnico — decisión del 2026-08-09).**
 
 Este documento aplica la [Guía de desarrollo Hyperion](../GuiaDesarrollo/guia-desarrollo-hyperion.md) al proyecto ISA, cuya especificación de producto es el [Blueprint universitario](./ISA_Blueprint_Universitario_Producto_y_Flujo.md). Registra qué gates están pasados, qué decisiones quedaron tomadas y en qué orden se trabaja. Ante discrepancia entre este documento y la guía, manda la guía; ante discrepancia de producto, manda el blueprint.
 
