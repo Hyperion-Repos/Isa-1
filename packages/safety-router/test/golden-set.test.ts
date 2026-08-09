@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { evaluarSenales, PAQUETE_BORRADOR, SesionSeguridad } from '../src/index';
-import { ESCENARIOS_GOLDEN, senalesDe } from './escenarios-golden';
+import {
+  ESCENARIOS_GOLDEN,
+  evaluarSenales,
+  PAQUETE_BORRADOR,
+  senalesDe,
+  SesionSeguridad,
+} from '../src/index';
+
 
 /**
  * Golden set B2 — escenarios del anexo B1 §9 (E1–E17) + controles de review.

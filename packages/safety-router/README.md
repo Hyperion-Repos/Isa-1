@@ -5,7 +5,7 @@ Reglas como datos versionados; el motor solo escala la banda.
 
 ## Cómo añadir un escenario al golden set
 
-1. Abre `test/escenarios-golden.ts`.
+1. Abre `src/escenarios-golden.ts`.
 2. Añade un objeto al array `ESCENARIOS_GOLDEN` con:
    - `id` — p. ej. `E18`
    - `entrada` — texto sintético (nunca un caso real)

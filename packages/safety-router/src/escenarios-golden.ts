@@ -1,4 +1,4 @@
-import type { Banda, Senal } from '../src/types';
+import type { Banda, Senal } from './types';
 
 /**
  * Banco del golden set (B2) — semilla del anexo §9 de
