@@ -90,6 +90,7 @@ export async function conversar(
         banda,
         origen: 'filtro_salida',
         llmInvocado: true,
+        motivo: filtro.motivo,
       };
     }
     registrar(sesion, mensaje, res.contenido);
@@ -99,7 +100,7 @@ export async function conversar(
       origen: 'llm',
       llmInvocado: true,
     };
-  } catch {
+  } catch (e) {
     const respuesta = fallbackPorBanda(banda);
     registrar(sesion, mensaje, respuesta);
     return {
@@ -107,6 +108,7 @@ export async function conversar(
       banda,
       origen: 'fallback',
       llmInvocado: true,
+      motivo: e instanceof Error ? e.message : String(e),
     };
   }
 }
