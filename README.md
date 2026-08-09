@@ -18,6 +18,14 @@ Guía de bienestar con IA para estudiantes universitarios (18+, Colombia).
 | `packages/territorio` | Esquema zod de la Red de ayuda, semilla Bucaramanga, resolver determinista con vigencia, fallbacks y kill switch. | A1 → B3 |
 | `apps/web` | PWA Next.js: home, ruta de crisis offline (33/33B/33C) y banco de pruebas del semáforo (`/dev/router`). | A1 → A2 |
 
+## Staging
+
+- **Host:** Vercel (ADR-0006).
+- **URL:** https://isa-staging.vercel.app
+- **Deploy:** cada push a `main` vía `.github/workflows/deploy-staging.yml` (requiere secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` en el repo GitHub). También se puede redeployar con `npx vercel deploy --prod` desde un entorno enlazado.
+- **Smoke PWA (celular):** instalar desde el navegador → modo avión → abrir `/crisis` (y cerca / sin-llamar). Checklist en `docs/carril3/smoke-staging.md`.
+- Variables (`NEXT_PUBLIC_SUPABASE_*`, `NEXT_PUBLIC_ALMACEN`, etc.) solo en el dashboard Vercel — nunca en el repo.
+
 ## Comandos
 
 ```bash
