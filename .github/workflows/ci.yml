@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # El build va primero: genera .next/types, que next-env.d.ts referencia
+      # y el typecheck necesita en un clon limpio.
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm run test

@@ -1,0 +1,179 @@
+/* Sistema visual de ISA — tokens del blueprint §4.
+   Serif cálida solo en momentos de marca; sans para formularios, chat,
+   emergencia y datos. Nunca depender solo del color para comunicar estado. */
+
+:root {
+  --ciruela: #4a2545;
+  --crema: #faf5ef;
+  --blanco-calido: #fffdfa;
+  --coral: #e8907e;
+  --salvia: #7fa37c;
+  --ambar: #e0a458;
+  --terracota: #c4554d;
+  --tinta: #2b1b29;
+  --linea: #e9dfd4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--tinta);
+  font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+main {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+.marca {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--ciruela);
+}
+
+h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  font-size: 1.7rem;
+  line-height: 1.25;
+  color: var(--ciruela);
+  margin: 0 0 0.75rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--ciruela);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Botones grandes: mínimo 44px de alto, texto + icono, nunca solo color. */
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 1rem 1.1rem;
+  border: 0;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn + .btn,
+.btn + .tarjeta,
+.tarjeta + .btn {
+  margin-top: 0.75rem;
+}
+
+.btn-crisis {
+  background: var(--terracota);
+  color: var(--blanco-calido);
+}
+
+.btn-primario {
+  background: var(--ciruela);
+  color: var(--blanco-calido);
+}
+
+.btn-secundario {
+  background: var(--blanco-calido);
+  color: var(--ciruela);
+  border: 2px solid var(--ciruela);
+}
+
+.btn-sub {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  opacity: 0.9;
+  margin-top: 0.15rem;
+}
+
+.tarjeta {
+  background: var(--blanco-calido);
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  margin: 0 0 0.75rem;
+}
+
+.tarjeta h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.35rem;
+}
+
+.nota {
+  font-size: 0.88rem;
+  color: #5d4a58;
+}
+
+.aviso-legal {
+  background: var(--blanco-calido);
+  border: 1px solid var(--linea);
+  border-left: 4px solid var(--ambar);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  font-size: 0.92rem;
+  margin: 0 0 1.25rem;
+}
+
+.badge-sin-verificar {
+  display: inline-block;
+  background: var(--ambar);
+  color: var(--tinta);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+.banda-chip {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 5px;
+}
+
+.banda-verde { background: var(--salvia); color: var(--blanco-calido); }
+.banda-amarillo { background: var(--ambar); color: var(--tinta); }
+.banda-rojo { background: var(--terracota); color: var(--blanco-calido); }
+.banda-info_insuficiente { background: var(--linea); color: var(--tinta); }
+
+.enlace-discreto {
+  color: var(--ciruela);
+  font-size: 0.95rem;
+}
+
+textarea {
+  width: 100%;
+  min-height: 5rem;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  padding: 0.75rem;
+  font: inherit;
+  background: var(--blanco-calido);
+  color: var(--tinta);
+  resize: vertical;
+}
