@@ -7,6 +7,7 @@ Guía de bienestar con IA para estudiantes universitarios (18+, Colombia).
 - `ISA_Blueprint_Universitario_Producto_y_Flujo.md` — la especificación de producto (fase 2, aprobada 2026-08-09).
 - `ISA_Acta_Gates_y_Hoja_de_Ruta.md` — estado de gates, decisiones y frentes de trabajo.
 - `../GuiaDesarrollo/guia-desarrollo-hyperion.md` — el proceso (gates, DoD, pipeline).
+- `docs/clinico/B1_matriz_de_riesgo_BORRADOR.md` — matriz de riesgo única (borrador para firma clínica; su firma desbloquea el gate SAFE·LIMIT).
 
 ## Estructura
 
