@@ -1,7 +1,8 @@
 # ISA — Acta de gates y hoja de ruta
 
-**Versión 1.0 — 9 de agosto de 2026**
-**Estado: aprobada por el equipo en sesión de decisiones.**
+**Versión 1.1 — 9 de agosto de 2026**
+**Estado: aprobada por el equipo · A1, B1 (borrador) y C1 entregados.**
+**Repositorio: [github.com/MEDINAX-JUAN/Isa](https://github.com/MEDINAX-JUAN/Isa) (público · main protegida: PR + review + CI).**
 
 Este documento aplica la [Guía de desarrollo Hyperion](../GuiaDesarrollo/guia-desarrollo-hyperion.md) al proyecto ISA, cuya especificación de producto es el [Blueprint universitario](./ISA_Blueprint_Universitario_Producto_y_Flujo.md). Registra qué gates están pasados, qué decisiones quedaron tomadas y en qué orden se trabaja. Ante discrepancia entre este documento y la guía, manda la guía; ante discrepancia de producto, manda el blueprint.
 
@@ -29,7 +30,7 @@ Este documento aplica la [Guía de desarrollo Hyperion](../GuiaDesarrollo/guia-d
 |---|---|---|---|---|
 | **G0** | ¿Vale la pena investigarlo? | ✅ Aprobado y registrado en esta acta | PM | Nada. El corpus clínico, el blueprint y la inversión ya hecha son la evidencia. |
 | **G1** | ¿Problema validado? | ⛔ Pendiente | PM | Evidencia del checklist de §3. Sin universidad que pague o firme intención, no está pasado. |
-| **SAFE · LIMIT** | ¿Riesgo aceptable y límite de decisión de la IA definido? | ⛔ Pendiente — **bloquea todo uso con estudiantes reales** | Tech Lead + responsable clínico | Matriz de riesgo única firmada por dirección clínica con autoridad de bloqueo (blueprint §7). |
+| **SAFE · LIMIT** | ¿Riesgo aceptable y límite de decisión de la IA definido? | ⛔ Pendiente — **bloquea todo uso con estudiantes reales** | Tech Lead + responsable clínico | El borrador B1 ya existe (`docs/clinico/`); falta el profesional clínico que lo revise y firme. Mientras tanto, el código conserva la calibración más conservadora. |
 | **GH** | ¿Se puede construir lo comprometido a ese precio y plazo? | Inactivo | PM + Tech Lead | Se activa cuando exista propuesta de piloto a una universidad. |
 | **G-UX** | ¿El cliente aprueba flujos y prototipo? | Inactivo | PM + Sponsor | Se activa cuando exista design partner; se firma sobre la app/prototipo antes de personalizar nada para ese campus. |
 | **G2** | ¿Ready to build? | Se adapta | Arquitecto + Tech Lead | En desarrollo continuo se aplica por incremento: arquitectura del incremento revisada antes de programarlo. |
@@ -80,7 +81,7 @@ Tres frentes en paralelo. El frente A avanza libre con datos sintéticos; el B p
 
 ### Frente A — Producto (código, desarrollo continuo)
 
-- **A1 · Fundación de seguridad** ← **primer incremento, arranca ya**
+- **A1 · Fundación de seguridad** — ✅ **entregada el 9 de agosto de 2026** (commit `e56c59d`; 29 tests, CI en verde)
   - Monorepo (Next.js PWA + Supabase) con CI desde el día 1.
   - **Safety router determinista:** máquina de estados del semáforo (verde / amarillo / rojo / información insuficiente) con reglas duras; el LLM no participa todavía. Una regla que sube el riesgo siempre gana; nada baja el riesgo automáticamente.
   - **Ruta de crisis offline:** pantallas 33 / 33A / 33B / 33C del blueprint con guiones estáticos y deep links `tel:` / WhatsApp iniciados por la persona.
@@ -94,7 +95,7 @@ Cada incremento cierra con DoD (2c) y hace crecer la suite de seguridad. El orde
 
 ### Frente B — Clínico-operativo (papel; alimenta al A y desbloquea el piloto)
 
-- **B1 · Matriz de riesgo única** (borrador consolidado desde el corpus, resolviendo las contradicciones de ideación pasiva que el blueprint señala) → lista para revisión y **firma clínica**.
+- **B1 · Matriz de riesgo única** — ✅ **borrador entregado** (`docs/clinico/B1_matriz_de_riesgo_BORRADOR.md`, commit `8692563`) → en gestión: conseguir al profesional que la revise y **firme**.
 - **B2 · Golden set + guiones de crisis:** banco de escenarios en español colombiano (incluye negación, ambivalencia, jerga, prompt injection) y guiones estáticos por categoría.
 - **B3 · Directorio Bucaramanga verificado:** confirmar cada recurso con fuente, responsable, `verificado_en` y `vence_en`; pasa la semilla de A1 de `sin_verificar` a `publicado`.
 - **B4 · Protocolo de derivación humana y política de voz** (la voz es fase 2 del producto, pero su política se escribe antes).
@@ -102,7 +103,7 @@ Cada incremento cierra con DoD (2c) y hace crecer la suite de seguridad. El orde
 
 ### Frente C — Comercial (evidencia del G1)
 
-- **C1 · Kit de validación:** guiones de entrevista (estudiantes / bienestar / compradores), one-pager de ISA y propuesta de piloto pagado con el argumento del blueprint §11 (puerta confidencial + ruta operativa + agregados; jamás vigilancia).
+- **C1 · Kit de validación:** ✅ **entregado** (`docs/comercial/`, commit `da39d09`) — guiones de entrevista, shadowing, plantilla de evidencia, one-pager y propuesta de piloto → **en ejecución: salir a entrevistar.**
 - **C2 · Entrevistas y shadowing** durante parciales 2026-2 (ventana natural, sin compromiso de fecha).
 - **C3 · Design partner:** carta de intención o piloto pagado → **G1 ✅** → recién entonces fase 3 (alcance y estimación del piloto), GH y G-UX con ese sponsor.
 
@@ -128,6 +129,11 @@ Cada incremento cierra con DoD (2c) y hace crecer la suite de seguridad. El orde
 
 ## 7. Próximo paso inmediato
 
-**A1 (fundación de seguridad)** y **C1 (kit de validación)** arrancan en paralelo. B1 (borrador de matriz) se produce enseguida para poder salir a buscar la firma clínica con algo concreto en la mano.
+*(Actualizado tras entregar A1, B1-borrador y C1.)* Los tres frentes cambian de «producir» a «ejecutar»:
+
+1. **Frente C — a la calle:** kickoff interno para repartir carriles y arrancar entrevistas de bienestar/psicología esta misma semana (la ventana de parciales sept–nov ya empieza).
+2. **Frente B — gestión de firma:** enviar el borrador B1 a los contactos clínicos; meta: un profesional revisándolo en las próximas 2 semanas.
+3. **Frente A — siguiente incremento:** **A2 (onboarding + consentimiento + home)**, porque el golden set de B2 aún no existe para alimentar A3, y las pantallas 1–14 fortalecen además las demos a universidades.
+4. **Ritual semanal:** 30 minutos contra esta acta — contador de entrevistas por hipótesis, estado de la firma, DoD de incrementos.
 
 *Esta acta se actualiza cada vez que un gate cambie de estado o una decisión de la tabla del §1 se revise.*
