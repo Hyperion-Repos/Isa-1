@@ -8,6 +8,7 @@ Guía de bienestar con IA para estudiantes universitarios (18+, Colombia).
 - `ISA_Acta_Gates_y_Hoja_de_Ruta.md` — estado de gates, decisiones y frentes de trabajo.
 - `../GuiaDesarrollo/guia-desarrollo-hyperion.md` — el proceso (gates, DoD, pipeline).
 - `docs/clinico/B1_matriz_de_riesgo_BORRADOR.md` — matriz de riesgo única (borrador para firma clínica; su firma desbloquea el gate SAFE·LIMIT).
+- `docs/comercial/` — kit C1 de validación: guiones de entrevista, shadowing, plantilla de evidencia, one-pager y propuesta de piloto (la evidencia del G1).
 
 ## Estructura
 
