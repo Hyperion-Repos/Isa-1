@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@isa/consentimiento": "*",
     "@isa/safety-router": "*",
     "@isa/territorio": "*",
     "next": "^15.1.0",
