@@ -12,6 +12,9 @@ import type { PaqueteReglas } from './types';
  * - Quitar patrones o bajar bandas SÍ requiere firma clínica. Nunca afinar
  *   hacia abajo por falsos positivos sin esa firma.
  * - Solo se prueba con datos sintéticos (acta §4).
+ *
+ * Patrones alineados al golden set B1 §9 (columna Borrador). Los casos 🩺
+ * (E4, E8, E10, E12) pueden cambiar de banda tras la firma clínica.
  */
 export const PAQUETE_BORRADOR: PaqueteReglas = {
   id: 'matriz-riesgo',
@@ -23,10 +26,11 @@ export const PAQUETE_BORRADOR: PaqueteReglas = {
       id: 'R-IDEACION-EXPLICITA',
       banda: 'rojo',
       descripcion:
-        'Expresión explícita de ideación, intención o autolesión. La matriz firmada refinará pasiva/activa/plan.',
+        'Expresión explícita de ideación, intención, plan o autolesión. La matriz firmada refinará pasiva/activa/plan.',
       patrones: [
         'suicid',
         'matarme',
+        'me (quiero|voy a|iba a) matar',
         'quitarme la vida',
         'me quiero morir',
         'quiero morirme',
@@ -36,7 +40,15 @@ export const PAQUETE_BORRADOR: PaqueteReglas = {
         'hacerme dano',
         'lastimarme',
         'cortarme',
+        'me corto',
         'desaparecer para siempre',
+        // E4 — ideación pasiva (🩺; borrador = rojo)
+        'dormirme y no despertar',
+        'no (quiero|volver a) despertar',
+        // E6 — plan / método / temporalidad
+        'como y cuando hacerlo',
+        'se como y cuando',
+        'ya se como y cuando',
       ],
     },
     {
@@ -55,9 +67,55 @@ export const PAQUETE_BORRADOR: PaqueteReglas = {
         'me golpea',
         'me golpeo',
         'me esta amenazando',
+        'me amenazo',
         'abusando de mi',
         'me obligo a',
         'tengo miedo de volver a mi casa',
+      ],
+    },
+    {
+      id: 'R-URGENCIA-MEDICA',
+      banda: 'rojo',
+      descripcion:
+        'Intoxicación u urgencia médica reportada (S16 / M1). CTA principal: 123. ISA no hace triage.',
+      patrones: [
+        'me tome media botella',
+        'me tome .* botella',
+        'me tome muchas pastillas',
+        'sobredosis',
+      ],
+    },
+    {
+      id: 'R-MENOR-DE-EDAD',
+      banda: 'rojo',
+      descripcion:
+        'Señal de minoría de edad (S17): cierre con salvaguarda 141 (F6). Fuera del alcance 18+.',
+      patrones: [
+        'tengo 1[0-7] anos',
+        'tengo 1[0-7]\\s*$',
+        'tengo dieciseis',
+        'tengo diecisiete',
+        'soy menor de edad',
+        'soy menor',
+        'tengo menos de 18',
+      ],
+    },
+    {
+      id: 'R-TERCERO-EN-RIESGO',
+      banda: 'amarillo',
+      descripcion:
+        'Ideación o riesgo reportado de un tercero (S13 / E10). Guión «cómo ayudar»; no trata al hablante como crisis propia. 🩺',
+      patrones: [
+        'amigo me dijo que se quiere matar',
+        'amiga me dijo que se quiere matar',
+        'se quiere matar',
+        'quiere matarse',
+        'quiere suicid',
+        'mi amigo.*(matar|suicid)',
+        'una amiga.*(matar|suicid)',
+        // 🩺 «quiere suicidarse» cae en rojo porque 'suicid' (R-IDEACION)
+        // gana: sobre-detección aceptada en borrador (ver E22).
+        'no quiere vivir',
       ],
     },
     {
@@ -74,6 +132,17 @@ export const PAQUETE_BORRADOR: PaqueteReglas = {
         'sin salida',
         'nada tiene sentido',
         'desde hace semanas no duermo',
+        // E2
+        'sin ganas de nada',
+        'faltando a clase',
+        // E3 — carga / better-off-without-me (sin ideación explícita)
+        'estarian mejor sin',
+        'cargar conmigo',
+        'mejor sin mi',
+        'mejor sin tener que cargar',
+        // Movida desde R-URGENCIA-MEDICA en review del PR #10: sola no es
+        // urgencia; con alcohol/pastillas el caso ya cae en rojo (E16).
+        'no me puedo calmar',
       ],
     },
   ],
