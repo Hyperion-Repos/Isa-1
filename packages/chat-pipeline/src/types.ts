@@ -17,6 +17,12 @@ export interface ResultadoTurno {
   banda: Banda;
   origen: OrigenRespuesta;
   llmInvocado: boolean;
+  /**
+   * Presente cuando origen es 'fallback' o 'filtro_salida': por qué no se
+   * usó la respuesta del LLM. Texto técnico del error o del filtro — nunca
+   * contenido del usuario. Alimentará el monitoreo del diagrama 9b.
+   */
+  motivo?: string;
 }
 
 export interface OpcionesConversar {
