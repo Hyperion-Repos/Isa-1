@@ -20,6 +20,10 @@ No son intercambiables: juzgar la salida con el paquete del usuario bloquea
 las mejores respuestas de ISA (ofrecer la Línea 106, la psicoeducación de
 mhGAP, la validación reflejo del ABCDE). Ver `src/reglas-salida.ts`.
 
+Cada turno emite un `EventoTurno` **sin** texto de usuario ni respuesta
+(issue #22 / monitoreo 9b). Default: `EmisorNulo`. En `/api/dev-chat` se
+usa `EmisorConsola` (consola del servidor).
+
 ## Uso
 
 ```ts

@@ -2,6 +2,8 @@ import type { MensajeChat } from '@isa/ai-gateway';
 import type { Banda, SesionSeguridad } from '@isa/safety-router';
 
 export interface SesionChat {
+  /** Identificador opaco de sesión; en eventos solo viaja hasheado (#22). */
+  id: string;
   seguridad: SesionSeguridad;
   historial: MensajeChat[];
 }
@@ -39,6 +41,28 @@ export interface ResultadoTurno {
   motivo?: string;
 }
 
+/**
+ * Evento de turno sin contenido (B1 §7 / diagrama 9b / issue #22).
+ * Jamás incluye texto del mensaje ni de la respuesta.
+ */
+export interface EventoTurno {
+  fechaIso: string;
+  sesionIdHasheado: string;
+  banda: Banda;
+  origen: OrigenRespuesta;
+  llmInvocado: boolean;
+  proveedor: string;
+  versionPaqueteReglas: string;
+  versionIdentidad: string;
+  /** Solo cuando hubo llamada al LLM. */
+  latenciaMs?: number;
+  motivo?: string;
+}
+
+export interface EmisorEventos {
+  emitir(evento: EventoTurno): void;
+}
+
 export interface OpcionesConversar {
   /** Abortar la llamada al LLM tras este tiempo (ms). Default: 8000. */
   timeoutMs?: number;
@@ -54,4 +78,9 @@ export interface OpcionesConversar {
    * Marcar true sobre datos que no son sintéticos viola el ADR-0004.
    */
   sintetico?: boolean;
+  /**
+   * Emisor de eventos sin contenido (issue #22). Default: EmisorNulo.
+   * En /api/dev-chat se usa EmisorConsola.
+   */
+  emisor?: EmisorEventos;
 }

@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import { ProveedorDeepSeek, ProveedorFalso, type ProveedorIA } from '@isa/ai-gateway';
-import { conversar, crearSesion, type SesionChat } from '@isa/chat-pipeline';
+import {
+  conversar,
+  crearSesion,
+  EmisorConsola,
+  type SesionChat,
+} from '@isa/chat-pipeline';
 
 /**
  * Ruta del banco de pruebas /dev/chat (issue #15).
@@ -72,13 +77,14 @@ export async function POST(req: Request): Promise<NextResponse> {
 
   let sesion = sesiones.get(body.sesionId);
   if (!sesion) {
-    sesion = crearSesion();
+    sesion = crearSesion(undefined, body.sesionId);
     sesiones.set(body.sesionId, sesion);
   }
 
   const proveedor = PROVEEDORES[body.proveedor] ?? falso;
   const resultado = await conversar(sesion, body.mensaje, proveedor, {
     sintetico: true,
+    emisor: new EmisorConsola(),
   });
 
   return NextResponse.json({
