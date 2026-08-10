@@ -21,6 +21,10 @@ export default function Inicio() {
         <Link className="enlace-discreto" href="/dev/router">
           Banco de pruebas del semáforo (interno)
         </Link>
+        {' · '}
+        <Link className="enlace-discreto" href="/dev/chat">
+          Chat de prueba del pipeline (interno)
+        </Link>
       </p>
     </main>
   );

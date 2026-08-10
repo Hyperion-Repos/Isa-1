@@ -274,9 +274,9 @@ B firmada.
 - [ ] Protocolo de derivación B4 (dueños, horarios y SLA del campus cuando exista).
 - [ ] Revisión legal del §7 (retención) y §8 (excepciones).
 - [ ] Confirmar licencia si se adopta C-SSRS como instrumento.
-- [ ] Contrastar contra el corpus clínico original (`ISA_Insumos_Clinicos_v1.docx`,
-      Entregables 1–4, Ruta de Salud Mental 2026) — este borrador consolida desde
-      el blueprint; los originales no están en este repositorio.
+- [x] Contrastar contra el corpus clínico original — **hecho el 2026-08-09**:
+      ver `revision-corpus-clinico.md` (conflictos C1–C7 para la firma, huecos
+      del paquete borrador en §5, y el proceso de firma del Entregable 4).
 - [ ] Firma (§11) y actualización del paquete `matriz-riesgo` a versión firmada,
       con sus tests en verde.
 

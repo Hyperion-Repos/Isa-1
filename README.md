@@ -16,6 +16,8 @@ Guía de bienestar con IA para estudiantes universitarios (18+, Colombia).
 |---|---|---|
 | `packages/safety-router` | Máquina de estados del semáforo (verde/amarillo/rojo/info insuficiente), reglas versionadas, módulos permitidos por banda. Cero dependencias. | A1 → A3 |
 | `packages/territorio` | Esquema zod de la Red de ayuda, semilla Bucaramanga, resolver determinista con vigencia, fallbacks y kill switch. | A1 → B3 |
+| `packages/consentimiento` | Contrato `AlmacenConsentimientos` + impl. memoria (Supabase en carril 3). | A2 |
+| `supabase/` | Migraciones identidad/bóveda + RLS append-only (issue #7). Ver `supabase/README.md`. | A2 |
 | `apps/web` | PWA Next.js: home, ruta de crisis offline (33/33B/33C) y banco de pruebas del semáforo (`/dev/router`). | A1 → A2 |
 
 ## Staging

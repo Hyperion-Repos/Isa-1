@@ -2,7 +2,8 @@ import { guardSintetico } from './guard-sintetico';
 import type { MensajeChat, OpcionesIA, ProveedorIA, RespuestaIA } from './types';
 
 const DEEPSEEK_URL = 'https://api.deepseek.com/chat/completions';
-const MODELO_DEFAULT = 'deepseek-chat';
+// Verificado contra GET /models (2026-08-09): deepseek-v4-flash · deepseek-v4-pro.
+const MODELO_DEFAULT = 'deepseek-v4-flash';
 
 export class ErrorApiKeyAusente extends Error {
   readonly codigo = 'DEEPSEEK_API_KEY_AUSENTE' as const;

@@ -13,6 +13,10 @@
     "dev": "npm run dev -w web",
     "build": "npm run build -w web",
     "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test:rls": "node supabase/scripts/verificar-aislamiento.mjs"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.112.2"
   }
 }

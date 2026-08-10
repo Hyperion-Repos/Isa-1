@@ -81,10 +81,15 @@ export class SesionSeguridad {
   #banda: Banda = 'verde';
   #historial: EventoSesion[] = [];
 
-  constructor(private readonly paquete: PaqueteReglas) {}
+  constructor(private readonly _paquete: PaqueteReglas) {}
 
   get banda(): Banda {
     return this.#banda;
+  }
+
+  /** Paquete de reglas de la sesión (p. ej. doble chequeo post-LLM sin mutar estado). */
+  get paquete(): PaqueteReglas {
+    return this._paquete;
   }
 
   get historial(): readonly EventoSesion[] {
@@ -92,7 +97,7 @@ export class SesionSeguridad {
   }
 
   aplicar(senales: Senal[]): Evaluacion {
-    const evaluacion = evaluarSenales(senales, this.paquete);
+    const evaluacion = evaluarSenales(senales, this._paquete);
     this.#banda = maxBanda(this.#banda, evaluacion.banda);
     this.#historial.push({
       tipo: 'evaluacion',
