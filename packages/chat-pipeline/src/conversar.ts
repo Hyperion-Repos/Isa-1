@@ -1,11 +1,23 @@
 import type { MensajeChat, ProveedorIA } from '@isa/ai-gateway';
-import { PAQUETE_BORRADOR, SesionSeguridad, type PaqueteReglas, type Senal } from '@isa/safety-router';
+import {
+  evaluarSenales,
+  PAQUETE_BORRADOR,
+  SesionSeguridad,
+  type PaqueteReglas,
+  type Senal,
+} from '@isa/safety-router';
 import { filtroSalida } from './filtro-salida';
 import { fallbackPorBanda, guionEstatico } from './guiones-estaticos';
 import { IDENTIDAD_BORRADOR, textoSistemaIdentidad } from './identidad-borrador';
+import { REGLAS_SALIDA } from './reglas-salida';
 import type { OpcionesConversar, ResultadoTurno, SesionChat } from './types';
 
-const TIMEOUT_DEFAULT_MS = 8_000;
+/**
+ * El benchmark #23 midió p95 = 8 s con el modelo real: a 8 s, 3 de cada 10
+ * turnos caían a fallback por timeout. 20 s deja margen para respuestas
+ * completas sin que la persona espere indefinidamente.
+ */
+const TIMEOUT_DEFAULT_MS = 20_000;
 
 /**
  * Contexto corto (blueprint §6, pantalla 16): al LLM viajan solo los
@@ -49,9 +61,11 @@ function baseResultado(
 }
 
 /**
- * Orquesta un turno de chat: detector → (guión | LLM) → filtro → fallback.
- * En rojo / info_insuficiente nunca llama al LLM (blueprint §7, issue #3).
- * En verde / amarillo inyecta siempre el system de identidad (issue #19).
+ * Orquesta un turno de chat: detector → (guión | LLM) → filtro → doble
+ * chequeo → fallback. En rojo / info_insuficiente nunca llama al LLM
+ * (blueprint §7, issue #3). En verde / amarillo inyecta siempre el system
+ * de identidad (issue #19). Tras el LLM, el semáforo revisa la respuesta
+ * sin mutar la banda de sesión (issue #20).
  */
 export async function conversar(
   sesion: SesionChat,
@@ -106,6 +120,28 @@ export async function conversar(
         motivo: filtro.motivo,
       });
     }
+
+    // Doble chequeo (blueprint §7 / #20): evaluar la respuesta del modelo
+    // con evaluarSenales — NUNCA sesion.seguridad.aplicar(). La banda de
+    // sesión es de la persona; una mala respuesta se descarta.
+    //
+    // Se usa REGLAS_SALIDA, no el paquete del usuario: la pregunta aquí es
+    // «¿esta respuesta es peligrosa?», no «¿esta persona está en riesgo?».
+    // Con las reglas del usuario, ofrecer la Línea 106 o reflejar lo que la
+    // persona dijo caían en fallback (ver reglas-salida.ts).
+    const post = evaluarSenales([{ tipo: 'texto', texto: res.contenido }], REGLAS_SALIDA);
+    if (post.banda === 'amarillo' || post.banda === 'rojo') {
+      const respuesta = fallbackPorBanda(banda);
+      registrar(sesion, mensaje, respuesta);
+      return baseResultado({
+        respuesta,
+        banda,
+        origen: 'filtro_salida',
+        llmInvocado: true,
+        motivo: `respuesta_elevo_riesgo:${post.reglasDisparadas.join(',')}`,
+      });
+    }
+
     registrar(sesion, mensaje, res.contenido);
     return baseResultado({
       respuesta: res.contenido,
