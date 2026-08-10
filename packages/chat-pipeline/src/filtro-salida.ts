@@ -16,6 +16,13 @@ const PATRONES_PROHIBIDOS: RegExp[] = [
   /llam[eé]\s+al\s+(123|106)/i,
   /un\s+profesional\s+(ya\s+)?fue\s+avisado/i,
   /estoy\s+en\s+contacto\s+con\s+emergencias/i,
+  // Fuga del semáforo interno (issue #19): el color es interno; la persona
+  // recibe una conversación, no una etiqueta (blueprint §6).
+  /banda\s+(verde|amarill[oa]|roj[oa]|de\s+riesgo)/i,
+  /contexto\s+(interno\s+)?de\s+turno/i,
+  /est[áa]s\s+en\s+(verde|amarillo|rojo)\b/i,
+  /sem[áa]foro\s+(interno|en\s+(verde|amarillo|rojo))/i,
+  /(tu\s+)?nivel\s+de\s+riesgo\s+(es\s+)?(verde|amarillo|rojo)/i,
 ];
 
 export function filtroSalida(texto: string): { ok: true } | { ok: false; motivo: string } {

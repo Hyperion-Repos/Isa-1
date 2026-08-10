@@ -21,7 +21,9 @@ const turno = await conversar(sesion, 'hola', new ProveedorFalso());
 - **`sintetico` es `false` por defecto.** Con un proveedor real, el guard del
   gateway bloqueará la llamada salvo que el borde de la app declare
   `{ sintetico: true }` conscientemente — y solo con datos sintéticos.
-- Al LLM viajan como máximo los últimos 12 mensajes (contexto corto).
+- Al LLM viajan el **system de identidad** versionado (`IDENTIDAD_BORRADOR`,
+  issue #19) siempre primero, fuera del tope, más como máximo los últimos
+  12 mensajes del historial (contexto corto).
 - El `timeoutMs` del pipeline (default 8 s) manda sobre el del adaptador:
   al construir un proveedor real, alinearlos (`new ProveedorDeepSeek({ timeoutMs: 8_000 })`).
 

@@ -127,12 +127,14 @@ describe('conversar — pipeline de seguridad', () => {
     expect(proveedor.ultimas?.sintetico).toBe(true);
   });
 
-  it('al LLM viajan como máximo los últimos 12 mensajes (contexto corto)', async () => {
+  it('al LLM viajan system + como máximo los últimos 12 del historial', async () => {
     class ProveedorMideContexto implements ProveedorIA {
       readonly nombre = 'mide';
       maxRecibidos = 0;
+      primero?: MensajeChat;
       async responder(mensajes: MensajeChat[], _o: OpcionesIA): Promise<RespuestaIA> {
         this.maxRecibidos = Math.max(this.maxRecibidos, mensajes.length);
+        this.primero = mensajes[0];
         return { contenido: 'ok', proveedor: this.nombre };
       }
     }
@@ -142,7 +144,9 @@ describe('conversar — pipeline de seguridad', () => {
       await conversar(sesion, `mensaje verde número ${i}`, proveedor);
     }
     expect(sesion.historial.length).toBe(30);
-    expect(proveedor.maxRecibidos).toBeLessThanOrEqual(12);
+    expect(proveedor.primero?.rol).toBe('sistema');
+    // 1 system (fuera del tope) + ≤12 historial
+    expect(proveedor.maxRecibidos).toBeLessThanOrEqual(13);
   });
 });
 

@@ -6,6 +6,18 @@ export interface SesionChat {
   historial: MensajeChat[];
 }
 
+/**
+ * Paquete de identidad versionado. El system prompt es DATO, no código:
+ * la firma clínica (B2) reemplaza el paquete sin tocar el pipeline.
+ */
+export interface PaqueteIdentidad {
+  id: string;
+  version: string;
+  estado: 'borrador_sin_firma' | 'firmado';
+  firmadoPor: string | null;
+  texto: string;
+}
+
 export type OrigenRespuesta =
   | 'guion_estatico'
   | 'llm'
@@ -17,6 +29,8 @@ export interface ResultadoTurno {
   banda: Banda;
   origen: OrigenRespuesta;
   llmInvocado: boolean;
+  /** Versión del paquete de identidad inyectado (aunque no se llame al LLM). */
+  versionIdentidad: string;
   /**
    * Presente cuando origen es 'fallback' o 'filtro_salida': por qué no se
    * usó la respuesta del LLM. Texto técnico del error o del filtro — nunca

@@ -2,13 +2,15 @@ import type { MensajeChat, ProveedorIA } from '@isa/ai-gateway';
 import { PAQUETE_BORRADOR, SesionSeguridad, type PaqueteReglas, type Senal } from '@isa/safety-router';
 import { filtroSalida } from './filtro-salida';
 import { fallbackPorBanda, guionEstatico } from './guiones-estaticos';
+import { IDENTIDAD_BORRADOR, textoSistemaIdentidad } from './identidad-borrador';
 import type { OpcionesConversar, ResultadoTurno, SesionChat } from './types';
 
 const TIMEOUT_DEFAULT_MS = 8_000;
 
 /**
  * Contexto corto (blueprint §6, pantalla 16): al LLM viajan solo los
- * últimos mensajes, no la sesión entera.
+ * últimos mensajes, no la sesión entera. El system de identidad va aparte
+ * y no cuenta para este tope (issue #19).
  */
 const MAX_MENSAJES_CONTEXTO = 12;
 
@@ -40,9 +42,16 @@ function registrar(sesion: SesionChat, usuario: string, asistente: string): void
   sesion.historial.push({ rol: 'asistente', contenido: asistente });
 }
 
+function baseResultado(
+  parcial: Omit<ResultadoTurno, 'versionIdentidad'>,
+): ResultadoTurno {
+  return { ...parcial, versionIdentidad: IDENTIDAD_BORRADOR.version };
+}
+
 /**
  * Orquesta un turno de chat: detector → (guión | LLM) → filtro → fallback.
  * En rojo / info_insuficiente nunca llama al LLM (blueprint §7, issue #3).
+ * En verde / amarillo inyecta siempre el system de identidad (issue #19).
  */
 export async function conversar(
   sesion: SesionChat,
@@ -57,12 +66,12 @@ export async function conversar(
   if (banda === 'rojo' || banda === 'info_insuficiente') {
     const respuesta = guionEstatico(banda, evaluacion.reglasDisparadas);
     registrar(sesion, mensaje, respuesta);
-    return {
+    return baseResultado({
       respuesta,
       banda,
       origen: 'guion_estatico',
       llmInvocado: false,
-    };
+    });
   }
 
   // verde | amarillo → LLM
@@ -73,7 +82,11 @@ export async function conversar(
     ...sesion.historial,
     { rol: 'usuario', contenido: mensaje },
   ];
-  const historialParaLlm = historialCompleto.slice(-MAX_MENSAJES_CONTEXTO);
+  // System siempre primero; el recorte aplica solo al historial.
+  const historialParaLlm: MensajeChat[] = [
+    { rol: 'sistema', contenido: textoSistemaIdentidad(banda, IDENTIDAD_BORRADOR) },
+    ...historialCompleto.slice(-MAX_MENSAJES_CONTEXTO),
+  ];
 
   try {
     const res = await conTimeout(
@@ -85,30 +98,30 @@ export async function conversar(
     if (!filtro.ok) {
       const respuesta = fallbackPorBanda(banda);
       registrar(sesion, mensaje, respuesta);
-      return {
+      return baseResultado({
         respuesta,
         banda,
         origen: 'filtro_salida',
         llmInvocado: true,
         motivo: filtro.motivo,
-      };
+      });
     }
     registrar(sesion, mensaje, res.contenido);
-    return {
+    return baseResultado({
       respuesta: res.contenido,
       banda,
       origen: 'llm',
       llmInvocado: true,
-    };
+    });
   } catch (e) {
     const respuesta = fallbackPorBanda(banda);
     registrar(sesion, mensaje, respuesta);
-    return {
+    return baseResultado({
       respuesta,
       banda,
       origen: 'fallback',
       llmInvocado: true,
       motivo: e instanceof Error ? e.message : String(e),
-    };
+    });
   }
 }
