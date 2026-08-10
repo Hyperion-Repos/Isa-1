@@ -1,0 +1,30 @@
+# Config mínima para `supabase start` / `supabase db reset` en desarrollo.
+# El proyecto cloud lo crea el líder (issue #7); las migraciones viven en el repo.
+
+project_id = "isa-local"
+
+[api]
+enabled = true
+port = 54321
+# Exponer bóveda e identidad (además de public) para el cliente anon + RLS
+schemas = ["public", "graphql_public", "identidad", "boveda"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000"]
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
