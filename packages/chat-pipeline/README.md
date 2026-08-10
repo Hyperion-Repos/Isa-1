@@ -54,4 +54,6 @@ const turno = await conversar(sesion, 'hola', new ProveedorFalso());
 ```bash
 npm run test -w @isa/chat-pipeline
 npm run typecheck -w @isa/chat-pipeline
+# Fuera de CI — requiere DEEPSEEK_API_KEY; escribe docs/benchmarks/
+npm run benchmark -w @isa/chat-pipeline
 ```
